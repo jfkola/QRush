@@ -1,0 +1,36 @@
+{% extends 'base_material.html' %}
+{% block content %}
+<div class="center-content">
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-content">
+        <h4 style="margin-bottom: 2rem;">Edit Student</h4>
+        <form method="post">
+          <div class="input-field">
+            <input id="name" name="name" value="{{ student.name }}" required placeholder="Name">
+            <label for="name">Name</label>
+          </div>
+          <div class="input-field">
+            <input id="roll" name="roll" value="{{ student.roll }}" required placeholder="Roll">
+            <label for="roll">Roll</label>
+          </div>
+          <div class="input-field">
+            <select name="section" id="section">
+              <optgroup label="Choose section">
+              {% for sec in sections %}
+                <option value="{{ sec }}" {% if student.section==sec %}selected{% endif %}>Section {{ sec }}</option>
+              {% endfor %}
+              </optgroup>
+            </select>
+            <label for="section" class="active">Section</label>
+          </div>
+          <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+            <button class="btn btn-block" style="flex: 2;">Save Changes</button>
+            <a href="/students/section/{{ student.section }}" class="btn btn-text" style="flex: 1; text-align: center;">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

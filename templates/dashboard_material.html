@@ -1,0 +1,33 @@
+{% extends 'base_material.html' %}
+{% block content %}
+<h4 style="margin-bottom: 2rem;">Overview</h4>
+<div class="row">
+  <div class="col col-md-4">
+    <div class="card">
+      <div class="card-content">
+        <span class="card-title">Students</span>
+        <div class="stat-value">{{ total_students }}</div>
+        <a href="/students" class="btn btn-block">Manage Students</a>
+      </div>
+    </div>
+  </div>
+  <div class="col col-md-4">
+    <div class="card">
+      <div class="card-content">
+        <span class="card-title">Sessions</span>
+        <div class="stat-value">{{ total_sessions }}</div>
+        <a href="/attendance" class="btn btn-success btn-block">Manage Attendance</a>
+      </div>
+    </div>
+  </div>
+  <div class="col col-md-4">
+    <div class="card">
+      <div class="card-content">
+        <span class="card-title">Data</span>
+        <p style="color: var(--text-secondary); margin-bottom: 1.5rem; height: 2.5rem; display: flex; align-items: center;">Download attendance CSV</p>
+        <a href="/export_csv" class="btn btn-warning btn-block">Export CSV</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

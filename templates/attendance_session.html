@@ -1,0 +1,87 @@
+{% extends 'base_material.html' %}
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+  <h4>Session {{ session.id }} <span style="font-weight:400; color:var(--text-secondary); font-size: 1.1rem;">• Section {{ session.section }} • {{ session.date }}</span></h4>
+  <a href="/attendance/section/{{ session.section }}" class="btn btn-text">Back to Session List</a>
+</div>
+
+<div class="row">
+  <div class="col col-md-5">
+    <div class="card">
+      <div class="card-content">
+        <span class="card-title">QR Scanner</span>
+        <div id="reader"></div>
+        <div id="scanResult" style="margin-top: 1rem; text-align: center; font-weight: 500; color: var(--accent-success);"></div>
+      </div>
+    </div>
+    <script>
+      function onScanSuccess(decodedText, decodedResult) {
+        fetch('/attendance/scan', {
+          method:'POST',
+          headers: {'Content-Type':'application/json'},
+          body: JSON.stringify({ roll: decodedText, session_id: {{ session.id }} })
+        }).then(r => r.json()).then(j => {
+          document.getElementById('scanResult').innerText = j.message || JSON.stringify(j);
+          // reload to show updated lists
+          setTimeout(()=> location.reload(), 800);
+        });
+      }
+      function onScanFailure(error) { /* ignore */ }
+      new Html5QrcodeScanner("reader",{fps:10,qrbox:250}).render(onScanSuccess, onScanFailure);
+    </script>
+  </div>
+
+  <div class="col col-md-7">
+    <div class="card" style="margin-bottom: 1.5rem;">
+      <div class="card-content">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span class="card-title" style="margin:0;">Unmarked Students</span>
+          <form method="post" action="/attendance/session/{{ session.id }}/save" style="margin:0;">
+            <button class="btn btn-danger btn-sm">Save Session (Mark Remaining Absent)</button>
+          </form>
+        </div>
+        
+        <div class="table-container" style="margin-top: 1.5rem; max-height: 250px; overflow-y: auto;">
+          <table>
+            <thead><tr><th>Name</th><th>Roll Number</th></tr></thead>
+            <tbody>
+              {% for s in unmarked %}
+              <tr>
+                <td>{{ s.name }}</td>
+                <td style="color: var(--text-secondary);">{{ s.roll }}</td>
+              </tr>
+              {% else %}
+              <tr><td colspan="2" style="text-align:center; color: var(--text-secondary); padding: 1.5rem;">All students have been marked!</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-content">
+        <span class="card-title">Marked Students</span>
+        <div class="table-container" style="max-height: 250px; overflow-y: auto;">
+          <table>
+            <thead><tr><th>Name</th><th>Roll</th><th>Status</th><th>Time</th></tr></thead>
+            <tbody>
+              {% for a in marked %}
+              <tr>
+                <td>{{ a.student.name }}</td>
+                <td style="color: var(--text-secondary);">{{ a.student.roll }}</td>
+                <td><span class="badge {{ 'badge-present' if a.status == 'present' else 'badge-absent' }}">{{ a.status }}</span></td>
+                <td style="color: var(--text-secondary); font-size: 0.85rem;">{{ a.timestamp.strftime('%H:%M:%S') if a.timestamp else '' }}</td>
+              </tr>
+              {% else %}
+              <tr><td colspan="4" style="text-align:center; color: var(--text-secondary); padding: 1.5rem;">No entries yet. Scan a QR code to begin.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends 'base_material.html' %}
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+  <h4>Attendance: Section {{ section }}</h4>
+  <a href="/attendance" class="btn btn-text">Back to Sections</a>
+</div>
+
+<div class="row">
+  <div class="col col-md-6">
+    <div class="card" style="margin-bottom: 1.5rem;">
+      <div class="card-content">
+        <span class="card-title">Create Session</span>
+        <form method="post" action="/attendance/section/{{ section }}/new">
+          <div class="input-field">
+            <input id="date" name="date" type="date" required>
+            <label for="date" class="active">Session Date</label>
+          </div>
+          <button class="btn btn-success btn-block">Create Session</button>
+        </form>
+      </div>
+    </div>
+    
+    <div class="card">
+      <div class="card-content">
+        <span class="card-title">Existing Sessions</span>
+        <div class="table-container">
+          <table>
+            <tbody>
+              {% for s in sessions %}
+                <tr>
+                  <td><a href="/attendance/session/{{ s.id }}" style="color:var(--accent-primary); font-weight: 500; text-decoration:none;">Session {{ s.id }}</a></td>
+                  <td style="color:var(--text-secondary);">{{ s.date }}</td>
+                  <td style="text-align:right;"><a href="/attendance/session/{{ s.id }}" class="btn btn-sm">Open</a></td>
+                </tr>
+              {% else %}
+                <tr><td colspan="3" style="text-align:center; color: var(--text-secondary); padding: 1.5rem;">No sessions created yet</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col col-md-6">
+    <div class="card">
+      <div class="card-content">
+        <span class="card-title">Quick Guide</span>
+        <p style="color: var(--text-secondary); margin-bottom: 1rem;">1. Create a session for the selected date.</p>
+        <p style="color: var(--text-secondary); margin-bottom: 1rem;">2. Click the created session to open the marking page.</p>
+        <p style="color: var(--text-secondary); margin-bottom: 1rem;">3. Use the scanner there to mark present students.</p>
+        <p style="color: var(--text-secondary);">4. When you 'Save' the session, any remaining unmarked students will be officially logged as absent.</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

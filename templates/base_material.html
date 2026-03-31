@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>QRush</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <link rel="stylesheet" href="/static/css/styles.css">
+  </head>
+  <body>
+    <nav class="navbar">
+      <a href="/" class="brand">QRush</a>
+      <ul class="nav-links">
+        {% if current_user.is_authenticated %}
+        <li><a href="/">Dashboard</a></li>
+        <li><a href="/students">Students</a></li>
+        <li><a href="/attendance">Attendance</a></li>
+        <li><a href="/export_csv">Export CSV</a></li>
+        <li><a href="/logout">Logout</a></li>
+        {% else %}
+        <li><a href="/login">Login</a></li>
+        <li><a href="/register">Create Account</a></li>
+        {% endif %}
+      </ul>
+    </nav>
+
+    <main class="container">
+      <div class="alert-container">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, msg in messages %}
+            <div class="alert {{ 'alert-success' if category=='success' else 'alert-warning' if category=='warning' else 'alert-danger' if category=='danger' else 'alert-info' }}">
+              {{ msg }}
+            </div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+      </div>
+      
+      {% block content %}{% endblock %}
+    </main>
+
+    <script src="https://unpkg.com/html5-qrcode"></script>
+    <script>
+      // Highlight active nav link
+      const links = document.querySelectorAll('.nav-links a');
+      links.forEach(link => {
+        if(link.getAttribute('href') === window.location.pathname) {
+          link.classList.add('active');
+        }
+      });
+    </script>
+  </body>
+</html>

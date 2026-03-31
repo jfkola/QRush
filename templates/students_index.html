@@ -1,0 +1,11 @@
+{% extends 'base_material.html' %}
+{% block content %}
+<h4 style="margin-bottom: 2rem;">Students — Select Section</h4>
+<div class="row">
+  {% for sec in sections %}
+  <div class="col col-md-3">
+    <a href="/students/section/{{ sec }}" class="btn btn-block" style="padding: 2rem 1rem; font-size: 1.25rem;">Section {{ sec }}</a>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

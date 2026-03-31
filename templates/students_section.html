@@ -1,0 +1,68 @@
+{% extends 'base_material.html' %}
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+  <h4>Section {{ section }} — Students</h4>
+  <a href="/students" class="btn btn-text">Back to Sections</a>
+</div>
+
+<div class="row">
+  <div class="col col-md-4">
+    <div class="card">
+      <div class="card-content">
+        <span class="card-title">Add Student</span>
+        <form method="post" action="/students/add">
+          <input type="hidden" name="section" value="{{ section }}">
+          <div class="input-field">
+            <input id="name" name="name" required placeholder="Name">
+            <label for="name">Name</label>
+          </div>
+          <div class="input-field">
+            <input id="roll" name="roll" required placeholder="Roll">
+            <label for="roll">Roll Number</label>
+          </div>
+          <button class="btn btn-success btn-block">Add to {{ section }}</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col col-md-8">
+    <div class="card">
+      <div class="card-content">
+        <span class="card-title">Students in {{ section }}</span>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Roll</th>
+                <th>QR Code</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for s in students %}
+              <tr>
+                <td>{{ s.name }}</td>
+                <td>{{ s.roll }}</td>
+                <td><a href="/students/qrcode/{{ s.id }}" target="_blank" class="btn btn-sm btn-info" style="background:#3b82f6;color:white;">View QR</a></td>
+                <td>
+                  <div class="btn-group">
+                    <a class="btn btn-sm" href="/students/edit/{{ s.id }}">Edit</a>
+                    <form method="post" action="/students/delete/{{ s.id }}" style="margin:0;">
+                      <button class="btn btn-sm btn-danger" type="submit">Delete</button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+              {% else %}
+              <tr><td colspan="4" style="text-align:center; color: var(--text-secondary); padding: 2rem;">No students in this section yet</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
